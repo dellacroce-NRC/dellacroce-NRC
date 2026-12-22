@@ -1,29 +1,31 @@
 # Weekly Operations Dashboard | Google Sheets & Excel
 
-> A team has submitted its work. Can management count it as complete?
+> The team sent the test results on Tuesday. On Wednesday, can the manager close the task?
 
-In the sample review below, **15 items have reached the review stage and only 10 have been accepted**. Counting every submission as complete would put five decisions out of sight.
+The original Excel tracker already captured deadlines, owners and evidence. What took more work was figuring out **which items needed a management decision**. In the fictional example below, a note saying that both cartons passed a drop test could sit next to an “Assigned” status. Had anyone approved them?
 
-I built this tracking system to give managers a practical starting point for their weekly meeting. They can see where deadlines slipped, who needs a decision and what the team has already delivered. Each team works from the same underlying records.
+I moved the workflow into Google Sheets and gave each commitment one ID. Teams can update their work in one register, and managers can see what is blocked, submitted or accepted across seven teams.
 
-[Download the Excel demo](https://raw.githubusercontent.com/dellacroce-NRC/dellacroce-NRC/main/weekly-operations/Weekly-Operations.xlsx) · [See a team view](#what-the-team-sees) · [Try a decision](#try-a-decision)
+[**Open the Google Sheets demo**](https://docs.google.com/spreadsheets/d/1hwkshXkkijHic82eEU7sVx2OfuvQt4B0p5dERS4uoEI/edit?usp=sharing) · [Download the Excel demo](https://raw.githubusercontent.com/dellacroce-NRC/dellacroce-NRC/main/weekly-operations/Weekly-Operations.xlsx) · [Try a decision](#try-a-decision)
+
+## Before and after
+
+I rebuilt both views with fictional data for **Parcel & Pine**, a retailer preparing a product launch. The comparison shows the same two commitments at the same point in time. All figures are illustrative.
+
+![Before and after. A late shipment needs a second carrier and a submitted carton test needs a reviewer.](before-after.png)
+
+## What management sees
+
+Of the **15 deliveries** that reached review, **10 were accepted**. Counting every submission as complete would hide five pending decisions. The dashboard keeps those five in a separate queue from the four overdue items.
 
 ![Executive dashboard for seven teams with four overdue commitments and five deliveries awaiting review](overview.png)
 
-## Business context
-
-I started the project in **Excel** and moved it to **Google Sheets** so teams could update the same file. A key design question was how to keep a weekly priority connected to a longer commitment without creating a second task that someone would have to reconcile later.
-
-For this public demo, I built a fictional retailer called **Parcel & Pine**. Seven teams are preparing a product launch. All names, dates, records and figures are illustrative. The workbook was built from scratch for the portfolio.
-
 ## What the team sees
 
-Logistics has one overdue commitment and one delivery waiting for approval. Both need attention, but they call for different conversations.
+Logistics can start the meeting with two specific questions.
 
-| Commitment | What happened | Decision for the meeting |
-| --- | --- | --- |
-| **PK-101 · Carrier capacity** | Maya compared two quotes. The original deadline passed, and 180 parcels still need a carrier. | Can we approve the backup carrier before the quote expires on Thursday? |
-| **PK-102 · Carton sizes** | Alex submitted the results of both drop tests. | Can the reviewer accept the cartons, or does Alex need to run another test? |
+- **PK-101 · Carrier capacity.** Can we approve a second carrier for 180 parcels before the backup quote expires on Thursday?
+- **PK-102 · Carton sizes.** Can the reviewer accept both cartons, or does Alex need to run another test?
 
 ![Logistics dashboard showing the two weekly milestones, the original deadlines and the next action for each owner](logistics.png)
 
@@ -47,7 +49,7 @@ A new target of May 13 gives Maya a recovery plan. The original May 10 deadline 
 
 ## Try a decision
 
-1. Open your own copy and select **PK-102** in **Overview → A19**. The review panel shows the owner, the test evidence and the next action.
+1. In Google Sheets, choose **File → Make a copy**, or open the downloaded Excel file. Select **PK-102** in **Overview → A19**. The review panel shows the owner, the test evidence and the next action.
 2. In **Register**, find **PK-102** and change **Submitted** to **Accepted**. Record the acceptance date and reviewer in columns K and L.
 3. Return to **Overview**. Pending reviews fall from **5 to 4**, accepted items rise from **10 to 11**, and the overdue count stays at **4**. The Logistics tab reflects the same decision.
 4. Change the review date in **Overview → H4** to May 7, 2027. Logistics now shows the earlier quote comparison. The date selects a planning week and recalculates deadlines. Current statuses remain visible.
