@@ -1,61 +1,53 @@
-# Weekly Operations Dashboard | Google Sheets & Excel
+# From Excel task lists to a shared Google Sheets workflow
 
-> The team sent the test results on Tuesday. On Wednesday, can the manager close the task?
+> When a manager clicks an overdue count, can they see exactly which tasks it includes, update the right one and check what changed?
 
-The original Excel tracker already captured deadlines, owners and evidence. What took more work was figuring out **which items needed a management decision**. In the fictional example below, a note saying that both cartons passed a drop test could sit next to an “Assigned” status. Had anyone approved them?
+I built that path for a management team coordinating work across **seven departments**. Starting from an existing Excel workbook, I audited the records, designed a master register in Google Sheets and connected the dashboard to the rows people actually edit. I also developed a reusable AI skill for finding commitments, preparing updates and checking the result of authorized changes.
 
-I moved the workflow into Google Sheets and gave each commitment one ID. Teams can update their work in one register, and managers can see what is blocked, submitted or accepted across seven teams.
+**My role** · Independent consultant for process analysis, spreadsheet design, automation and testing  
+**Tools** · Excel, Python, Google Sheets, Google Apps Script and AI assistant skills
 
-[**Open the Google Sheets demo**](https://docs.google.com/spreadsheets/d/1hwkshXkkijHic82eEU7sVx2OfuvQt4B0p5dERS4uoEI/edit?usp=sharing) · [Download the Excel demo](https://raw.githubusercontent.com/dellacroce-NRC/dellacroce-NRC/main/weekly-operations/Weekly-Operations.xlsx) · [Try a decision](#try-a-decision)
+[Follow a weekly review](#a-weekly-review-from-start-to-finish) · [Explore the AI workflow](#how-the-ai-assistant-fits-in) · [See what I tested](validation.md)
 
-## Before and after
+![Workflow map comparing separate Excel lists and their local summaries with the dashboard, seven team views, master register, weekly priorities and change history in Google Sheets](workflow.svg)
 
-I rebuilt both views with fictional data for **Parcel & Pine**, a retailer preparing a product launch. The comparison shows the same two commitments at the same point in time. All figures are illustrative.
+## What I found in Excel
 
-![Before and after. A late shipment needs a second carrier and a submitted carton test needs a reviewer.](before-after.png)
+The team already recorded assignment dates, commitments, owners, deadlines, status and evidence. The difficulty surfaced when management needed a reliable answer across worksheets organized by period, person or workstream.
 
-## What management sees
+I used Python to inspect the workbook, compare populated rows with formula ranges and flag repeated titles for review. Two findings shaped the design.
 
-Of the **15 deliveries** that reached review, **10 were accepted**. Counting every submission as complete would hide five pending decisions. The dashboard keeps those five in a separate queue from the four overdue items.
+- **A total could look correct while leaving out work.** Some summary formulas stopped before the last populated row. Tasks below the cutoff were visible to the person maintaining the list but absent from that calculation.
+- **A repeated title was ambiguous.** The same wording appeared across lists, sometimes with different owners, dates or statuses. It could describe an update, a recurring assignment or a separate obligation. I kept the source locations and flagged conflicts for review before consolidating records.
 
-![Executive dashboard for seven teams with four overdue commitments and five deliveries awaiting review](overview.png)
+That is why I gave each commitment a stable ID and used it to connect the team views, weekly priorities and history. A manager can now follow a number on the dashboard back to the records behind it.
 
-## What the team sees
+## A weekly review from start to finish
 
-Logistics can start the meeting with two specific questions.
+| During the meeting | What I built |
+| --- | --- |
+| **Which deadlines have slipped?** | The dashboard opens the corresponding filtered records. Search by owner, department or both, then follow the result to the exact row in the master register. |
+| **What can we move forward this week?** | Team views put weekly priorities above the monthly summary and the task list. A weekly milestone links to its objective and underlying commitment, keeping the final deadline visible across weeks. |
+| **Who needs help?** | The owner can record progress, the blocker, the next step and the specific decision needed from management. The team view reads those fields from the master row. |
+| **Can we close this?** | The owner submits evidence. A separate review action opens the acceptance fields for that ID. The reviewer can accept the work or return it with a reason. Submitted work stays visible until the decision. |
+| **What changed since last time?** | The follow-up view uses the same ID to retrieve changes, including rescheduled deadlines. Google Apps Script records tracked manual edits in an event log. |
 
-- **PK-101 · Carrier capacity.** Can we approve a second carrier for 180 parcels before the backup quote expires on Thursday?
-- **PK-102 · Carton sizes.** Can the reviewer accept both cartons, or does Alex need to run another test?
+One design choice mattered especially for cross-team work. A department could include a commitment in its weekly priorities even when another department owned it. Following that link opened the original record, preserving ownership and avoiding a second copy.
 
-![Logistics dashboard showing the two weekly milestones, the original deadlines and the next action for each owner](logistics.png)
+## How the AI assistant fits in
 
-A new target of May 13 gives Maya a recovery plan. The original May 10 deadline stays visible. That distinction lets the team agree on a next step while keeping the delay in the weekly report.
+I designed a persistent skill around the same workflow a person uses. The assistant can locate a record, compare the request with its current state and propose specific field changes. When authorized to write, it checks the exact ID and title, updates only supported fields and reads the result back in both the register and the relevant view.
 
-## How I structured the workflow
+**A successful cell update and a complete history entry are two separate checks.** An automated write can bypass the manual edit trigger. The skill therefore checks the log separately and flags a missing entry for reconciliation. It also keeps the decision to accept a delivery with the designated reviewer.
 
-- **One record per commitment.** A unique ID connects the owner, deadline, evidence and next action in the register to the executive dashboard and seven team views.
-- **Weekly milestones.** One commitment can appear in several weekly reviews. The product team recruited testers last week and needs their reports this week. The starter kit is still due on May 28.
-- **Separate delivery and acceptance.** A submitted item stays open until a reviewer accepts it. The dashboard separates the review queue from overdue execution work.
-- **Decision history.** A dated log keeps the reason for a change alongside the supporting evidence. A manager can pick up where the last meeting ended.
+[Read the public version of the assistant procedure](assistant/SKILL.md)
 
-<details>
-<summary>View the weekly milestones and decision history</summary>
+## What I verified
 
-![Weekly milestones and final deadlines listed side by side](milestones.png)
+I checked **35 filter views, 27 weekly priority links and 210 update and review links** across the seven team views. In a separate test copy, I changed a next step, entered the same value again and restored the original. The log captured exactly two changes.
 
-![Dated updates from the carrier comparison through the request for approval](history.png)
+[See the test record](validation.md) for the scope of each check, including where spreadsheet filters stop and file permissions begin.
 
-</details>
+---
 
-## Try a decision
-
-1. In Google Sheets, choose **File → Make a copy**, or open the downloaded Excel file. Select **PK-102** in **Overview → A19**. The review panel shows the owner, the test evidence and the next action.
-2. In **Register**, find **PK-102** and change **Submitted** to **Accepted**. Record the acceptance date and reviewer in columns K and L.
-3. Return to **Overview**. Pending reviews fall from **5 to 4**, accepted items rise from **10 to 11**, and the overdue count stays at **4**. The Logistics tab reflects the same decision.
-4. Change the review date in **Overview → H4** to May 7, 2027. Logistics now shows the earlier quote comparison. The date selects a planning week and recalculates deadlines. Current statuses remain visible.
-
-## Implementation
-
-I used dropdowns for consistent status entries, `COUNTIFS` for team metrics, `INDEX` and `MATCH` for record lookups, and conditional formatting to flag exceptions. The workbook runs without macros or external connections.
-
-The demo covers **35 commitments, 17 weekly milestones and seven team views**. Each team page shows five commitments and up to two weekly milestones. The full lists are in **Register** and **Weekly**. Updates are logged manually, and all sample tabs are visible to everyone who opens the file.
+*This case study describes a client engagement. The diagram maps the workflow, and the English skill is a public adaptation of my method. The client workbook, screenshots, internal instructions, scripts and records remain private.*

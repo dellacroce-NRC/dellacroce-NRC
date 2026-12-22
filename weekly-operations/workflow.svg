@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="630" viewBox="0 0 1120 630" role="img" aria-labelledby="title desc">
+<title id="title">From separate Excel lists to a shared Google Sheets register</title>
+<desc id="desc">The earlier workbook organized commitments across sheets by period, owner and workstream. The new dashboard and team views open a single master record. Weekly priorities and change history reference that same ID.</desc>
+<rect width="1120" height="630" rx="16" fill="#f4f6f8"/>
+<path d="M0 16Q0 0 16 0H1104Q1120 0 1120 16V86H0Z" fill="#102c40"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#102c40">
+<text x="34" y="54" font-size="31" font-weight="bold" fill="white">Where does a manager find the latest update?</text>
+<text x="900" y="52" font-size="16" font-weight="bold" letter-spacing="2" fill="#93e4d0">WORKFLOW MAP</text>
+<rect x="0" y="86" width="1120" height="211" fill="#f7f1e8"/>
+<text x="34" y="127" fill="#8b4a1d" font-size="18" letter-spacing="2" font-weight="bold">BEFORE   /   EXCEL</text>
+<text x="34" y="163" font-size="25" font-weight="bold">Separate lists and local totals</text>
+<text x="34" y="200" font-size="19">Each list kept the task, owner, deadline,</text>
+<text x="34" y="228" font-size="19">status and evidence together. A repeated</text>
+<text x="34" y="256" font-size="19">title could refer to more than one task.</text>
+<g transform="translate(481 116)">
+<rect width="185" height="150" rx="8" fill="white" stroke="#d4c4b1"/>
+<path d="M0 8Q0 0 8 0H177Q185 0 185 8V43H0Z" fill="#765338"/>
+<text x="15" y="29" fill="white" font-size="20" font-weight="bold">Period</text>
+<text x="15" y="75" font-size="18">Commitments</text>
+<path d="M15 94H170" stroke="#d4c4b1"/>
+<text x="15" y="127" font-size="18" fill="#765338">Local summary</text></g>
+<g transform="translate(685 116)">
+<rect width="185" height="150" rx="8" fill="white" stroke="#d4c4b1"/>
+<path d="M0 8Q0 0 8 0H177Q185 0 185 8V43H0Z" fill="#765338"/>
+<text x="15" y="29" fill="white" font-size="20" font-weight="bold">Owner</text>
+<text x="15" y="75" font-size="18">Commitments</text>
+<path d="M15 94H170" stroke="#d4c4b1"/>
+<text x="15" y="127" font-size="18" fill="#765338">Local summary</text></g>
+<g transform="translate(889 116)">
+<rect width="185" height="150" rx="8" fill="white" stroke="#d4c4b1"/>
+<path d="M0 8Q0 0 8 0H177Q185 0 185 8V43H0Z" fill="#765338"/>
+<text x="15" y="29" fill="white" font-size="20" font-weight="bold">Workstream</text>
+<text x="15" y="75" font-size="18">Commitments</text>
+<path d="M15 94H170" stroke="#d4c4b1"/>
+<text x="15" y="127" font-size="18" fill="#765338">Local summary</text></g>
+<text x="34" y="343" fill="#006b62" font-size="18" letter-spacing="2" font-weight="bold">AFTER   /   GOOGLE SHEETS</text>
+<text x="34" y="382" font-size="25" font-weight="bold">One record, multiple ways to reach it</text>
+<g stroke="#29756e" stroke-width="3" fill="none">
+<path d="M313 454H346V501H388M313 550H346V501M719 501H756V454H795M756 501V550H795"/>
+</g>
+<path d="M394 501l-13 -8v16Z M801 454l-13 -8v16Z M801 550l-13 -8v16Z" fill="#29756e"/>
+<rect x="34" y="415" width="279" height="78" rx="9" fill="white" stroke="#bccfd6"/>
+<rect x="34" y="511" width="279" height="78" rx="9" fill="white" stroke="#bccfd6"/>
+<rect x="396" y="415" width="323" height="174" rx="9" fill="#095b59"/>
+<rect x="803" y="415" width="283" height="78" rx="9" fill="#ddf1ed"/>
+<rect x="803" y="511" width="283" height="78" rx="9" fill="#ddf1ed"/>
+<g font-size="20" font-weight="bold">
+<text x="52" y="446">Management dashboard</text>
+<text x="52" y="542">Seven team views</text>
+<text x="821" y="446">Weekly priorities</text>
+<text x="821" y="542">Change history</text>
+</g>
+<g font-size="18" fill="#334f60">
+<text x="52" y="474">Open the filtered records</text>
+<text x="52" y="570">Update or review a task</text>
+<text x="821" y="474">Milestones by week and ID</text>
+<text x="821" y="570">Changes tied to the same ID</text>
+</g>
+<text x="420" y="451" fill="#94edcf" font-size="16" font-weight="bold" letter-spacing="2">MASTER REGISTER</text>
+<text x="420" y="492" fill="white" font-size="24" font-weight="bold">One ID per commitment</text>
+<path d="M420 510H692" stroke="#5da49c"/>
+<text x="420" y="540" fill="white" font-size="18">Owner, deadline and evidence</text>
+<text x="420" y="566" fill="white" font-size="18">Delivery and review decision</text>
+</g></svg>
