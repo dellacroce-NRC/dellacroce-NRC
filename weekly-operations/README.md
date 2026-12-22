@@ -1,53 +1,119 @@
-# From Excel task lists to a shared Google Sheets workflow
+# AI-Assisted Executive Governance & Workflow Management System
 
-> When a manager clicks an overdue count, can they see exactly which tasks it includes, update the right one and check what changed?
+> Modernizing management workflows with the tools a business already uses.
 
-I built that path for a management team coordinating work across **seven departments**. Starting from an existing Excel workbook, I audited the records, designed a master register in Google Sheets and connected the dashboard to the rows people actually edit. I also developed a reusable AI skill for finding commitments, preparing updates and checking the result of authorized changes.
+**Real-world paid consulting engagement** · Business process design · Workflow automation · Applied AI
 
-**My role** · Independent consultant for process analysis, spreadsheet design, automation and testing  
-**Tools** · Excel, Python, Google Sheets, Google Apps Script and AI assistant skills
+I helped a management team coordinating work across seven departments turn fragmented Excel task lists into a structured governance system in Google Sheets, supported by ChatGPT.
 
-[Follow a weekly review](#a-weekly-review-from-start-to-finish) · [Explore the AI workflow](#how-the-ai-assistant-fits-in) · [See what I tested](validation.md)
+The goal was not to build another project management platform. It was to make the client's existing tools work together: a shared operational register, executive dashboards, clear review rules and an AI assistant that can help maintain and query the system through natural language.
 
-![Workflow map comparing separate Excel lists and their local summaries with the dashboard, seven team views, master register, weekly priorities and change history in Google Sheets](workflow.svg)
+**My role:** Independent consultant — process analysis, information architecture, implementation, AI workflow design and technical validation.  
+**Stack:** Excel, Python, Google Sheets, Google Apps Script, ChatGPT and a custom AI skill.
 
-## What I found in Excel
+[System architecture](#system-architecture) · [AI-assisted workflow](#ai-assisted-workflow) · [Technical validation](validation.md)
 
-The team already recorded assignment dates, commitments, owners, deadlines, status and evidence. The difficulty surfaced when management needed a reliable answer across worksheets organized by period, person or workstream.
+## Business challenge
 
-I used Python to inspect the workbook, compare populated rows with formula ranges and flag repeated titles for review. Two findings shaped the design.
+The team already tracked commitments, owners, deadlines, status and evidence. The difficulty was turning those records into reliable executive oversight across worksheets organized by period, person or workstream.
 
-- **A total could look correct while leaving out work.** Some summary formulas stopped before the last populated row. Tasks below the cutoff were visible to the person maintaining the list but absent from that calculation.
-- **A repeated title was ambiguous.** The same wording appeared across lists, sometimes with different owners, dates or statuses. It could describe an update, a recurring assignment or a separate obligation. I kept the source locations and flagged conflicts for review before consolidating records.
+The client needed to connect broader objectives with operational commitments and weekly priorities, identify overdue work, surface blockers and distinguish a submitted delivery from a formally accepted one.
 
-That is why I gave each commitment a stable ID and used it to connect the team views, weekly priorities and history. A manager can now follow a number on the dashboard back to the records behind it.
+Another constraint shaped the engagement: the client was familiar with spreadsheets and already paid for a ChatGPT subscription. The project needed to make better use of that existing ecosystem rather than introduce another paid platform.
 
-## A weekly review from start to finish
+## Design decisions
 
-| During the meeting | What I built |
+Dedicated platforms such as Notion or ClickUp are viable alternatives for workflow management. In this engagement, the design prioritized familiarity with Google Sheets and the client's existing AI subscription, reducing the need for a new platform, migration and onboarding.
+
+I separated the work into two complementary layers:
+
+- **Operational governance:** a structured, shared source of truth for commitments, weekly milestones, reviews and executive reporting.
+- **AI-assisted operation:** a reusable skill that translates natural-language requests into controlled spreadsheet queries and updates, while respecting the workflow's rules and human decisions.
+
+The value lies in adapting the system to the organization — not in claiming that spreadsheets are universally better than dedicated workflow software.
+
+## System architecture
+
+The master register assigns a stable ID to each commitment. Objectives, weekly priorities, department views, management reporting and change history refer to those IDs rather than maintaining separate copies of the same work.
+
+```mermaid
+flowchart TD
+    U["Managers and team members"] -->|"Natural-language requests"| A["ChatGPT + custom skill"]
+    U -->|"Direct spreadsheet use"| V["Executive dashboard and department views"]
+    A -->|"Find, propose, authorized update"| R["Google Sheets master register"]
+    V <-->|"Open and review the same ID"| R
+    R --> W["Objectives and weekly priorities"]
+    R --> H["Change history"]
+    H -.->|"Verify separately"| A
+    R -.->|"Read back changes"| A
+```
+
+The spreadsheet remains the operational source of truth. ChatGPT assists users; it does not replace the record, its governance rules or the authority of the reviewer.
+
+### From the original workbook to a shared system
+
+![Workflow map comparing separate Excel lists and local summaries with a single master register, dashboard, team views, weekly priorities and change history](workflow.svg)
+
+I audited the original Excel workbook with Python, comparing populated rows with formula ranges and flagging repeated titles for review. Some summary formulas stopped before the last populated row, while repeated titles could describe different assignments or legitimate recurring work. I retained source locations and flagged conflicts rather than automatically merging ambiguous records.
+
+Those findings informed the stable-ID design and the links from executive indicators to the records behind them.
+
+## A weekly governance review
+
+| Management question | Implemented workflow |
 | --- | --- |
-| **Which deadlines have slipped?** | The dashboard opens the corresponding filtered records. Search by owner, department or both, then follow the result to the exact row in the master register. |
-| **What can we move forward this week?** | Team views put weekly priorities above the monthly summary and the task list. A weekly milestone links to its objective and underlying commitment, keeping the final deadline visible across weeks. |
-| **Who needs help?** | The owner can record progress, the blocker, the next step and the specific decision needed from management. The team view reads those fields from the master row. |
-| **Can we close this?** | The owner submits evidence. A separate review action opens the acceptance fields for that ID. The reviewer can accept the work or return it with a reason. Submitted work stays visible until the decision. |
-| **What changed since last time?** | The follow-up view uses the same ID to retrieve changes, including rescheduled deadlines. Google Apps Script records tracked manual edits in an event log. |
+| Which deadlines have slipped? | Open the filtered records behind the dashboard count, search by owner or department and navigate to the master row. |
+| What should move forward this week? | Link weekly milestones to objectives and commitments without changing their final deadlines. |
+| Who needs help? | Record progress, blockers, next steps and decisions needed from management. |
+| Can we close this commitment? | Submit evidence, then record a separate acceptance or return decision by the designated reviewer. |
+| What changed since the last review? | Retrieve changes by commitment ID, including tracked manual edits logged with Apps Script. |
 
-One design choice mattered especially for cross-team work. A department could include a commitment in its weekly priorities even when another department owned it. Following that link opened the original record, preserving ownership and avoiding a second copy.
+Cross-team priorities reference the original commitment without duplicating it or changing its ownership.
 
-## How the AI assistant fits in
+## AI-assisted workflow
 
-I designed a persistent skill around the same workflow a person uses. The assistant can locate a record, compare the request with its current state and propose specific field changes. When authorized to write, it checks the exact ID and title, updates only supported fields and reads the result back in both the register and the relevant view.
+The client can work with the spreadsheet directly or use ChatGPT as a natural-language interface for routine management tasks. I developed a reusable, task-specific skill to give the assistant the system's operating rules: how to identify a commitment, interpret a request, propose or apply authorized changes and verify what happened.
 
-**A successful cell update and a complete history entry are two separate checks.** An automated write can bypass the manual edit trigger. The skill therefore checks the log separately and flags a missing entry for reconciliation. It also keeps the decision to accept a delivery with the designated reviewer.
+For example, a manager might ask: **"Find the commitment discussed in today's meeting, record its updated next step and show what needs review."**
 
-[Read the public version of the assistant procedure](assistant/SKILL.md)
+The intended workflow is:
 
-## What I verified
+1. **Identify:** locate the exact commitment and confirm its ID, title and current state.
+2. **Interpret:** distinguish a progress update from a rescheduling, delivery or acceptance decision.
+3. **Apply:** write only authorized input fields, preserving formulas, evidence and unrelated information.
+4. **Verify:** read back the master record and its relevant view, then inspect the history separately.
+5. **Report:** explain what changed and flag ambiguity, missing history or unresolved decisions.
 
-I checked **35 filter views, 27 weekly priority links and 210 update and review links** across the seven team views. In a separate test copy, I changed a next step, entered the same value again and restored the original. The log captured exactly two changes.
+A successful cell update does not necessarily mean an audit entry exists: connector-based writes can bypass manual Apps Script triggers. The skill explicitly separates these checks and does not invent missing events or approvals.
 
-[See the test record](validation.md) for the scope of each check, including where spreadsheet filters stop and file permissions begin.
+This is a human-in-the-loop AI workflow, not an unattended autonomous agent. Live changes require a connected spreadsheet tool and appropriate authorization.
 
----
+**[Explore the public adaptation of the AI skill](assistant/SKILL.md)**
 
-*This case study describes a client engagement. The diagram maps the workflow, and the English skill is a public adaptation of my method. The client workbook, screenshots, internal instructions, scripts and records remain private.*
+## Business value
+
+- A common operational record for management and departmental coordination.
+- Direct navigation from executive indicators to the underlying commitments.
+- A workflow that distinguishes execution, evidence submission and acceptance.
+- Natural-language assistance for routine work using the client's existing ChatGPT subscription.
+- A design intended to limit additional software costs and adoption friction.
+- A structured information model that can inform a future dedicated interface if requirements evolve.
+
+These are design capabilities and intended business benefits, not quantified productivity, financial or adoption outcomes.
+
+## Testing and validation
+
+I verified 35 filter views, 27 weekly priority links and 210 update and review destinations across seven department views. In a separate test copy, I tested editing a next step, repeating the same value and restoring the original; the event log captured the two distinct changes.
+
+I also tested connector-based updates separately from manual edit logging. The scope and limits of these checks are documented in the [technical validation record](validation.md).
+
+## Limitations and next steps
+
+- Filtered views improve navigation and visual separation; they do not enforce row-level access permissions.
+- AI-assisted writes depend on available connectors, user authorization and verification. The final team-view review did not test live writes from the manager's assistant account.
+- A dedicated interface could be evaluated if finer access controls or different operational requirements justify it. This is a potential next phase, not a claim of a deployed application.
+- No measured time savings or organization-wide rollout outcomes are claimed.
+
+## Confidentiality
+
+This public case study describes a real client engagement. The diagram is an original architecture illustration, and the English skill is a public adaptation of my method. The client workbook, screenshots, internal instructions, scripts and business records remain private.
