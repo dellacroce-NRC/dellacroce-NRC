@@ -6,9 +6,12 @@ I work with Python, SQL, Power BI, Excel, and applied AI workflows to build anal
 
 ## Technical Toolkit
 
-Python, SQL/MySQL, Power BI, Excel, Power Query, Power Pivot, DAX, scikit-learn, Streamlit, Codex-assisted workflows, generative AI.
+Python, SQL/MySQL, Power BI, Excel, Google Sheets, Power Query, Power Pivot, DAX, scikit-learn, Streamlit, Codex-assisted workflows, generative AI.
 
 ## Featured Projects
+
+### [Weekly Operations Dashboard | Google Sheets & Excel](https://github.com/dellacroce-NRC/dellacroce-NRC/tree/main/weekly-operations)
+I built a shared tracker that turns weekly updates into a decision list for managers. Explore a seven-team demo to see who owns each overdue item, what is blocking delivery, and which submissions still need approval.
 
 ### BauData B2B Usage Analytics & Behavioral Segmentation
 Product analytics workflow using PostHog telemetry, behavioral segmentation, and Power BI to help prioritize B2B accounts, users, and commercial actions.
