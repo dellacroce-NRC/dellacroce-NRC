@@ -10,8 +10,8 @@ Python, SQL/MySQL, Power BI, Excel, Google Sheets, Google Apps Script, Power Que
 
 ## Featured Projects
 
-### [From Excel Task Lists to a Shared Google Sheets Workflow](https://github.com/dellacroce-NRC/dellacroce-NRC/tree/main/weekly-operations)
-I audited an Excel workbook and built a Google Sheets system for seven departments. Managers can open the records behind a dashboard count, review evidence and trace changes. I also designed an AI assistant skill for controlled updates and verification.
+### [AI-Assisted Executive Governance & Workflow Management System](https://github.com/dellacroce-NRC/dellacroce-NRC/tree/main/weekly-operations)
+Paid consulting engagement: I designed and implemented a centralized governance workflow across seven departments using Google Sheets, Apps Script and the client's existing ChatGPT subscription. A custom AI skill supports controlled natural-language queries, authorized updates and verification, connecting operational commitments with weekly priorities and executive oversight.
 
 ### BauData B2B Usage Analytics & Behavioral Segmentation
 Product analytics workflow using PostHog telemetry, behavioral segmentation, and Power BI to help prioritize B2B accounts, users, and commercial actions.
